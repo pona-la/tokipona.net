@@ -13,6 +13,7 @@ const { words } = _words as { words: { tok: string; en: string }[] };
 		text-align: center;
 		border: none;
 		row-gap: 0.5em;
+		margin-block: 1em;
 	}
 	.subtitle {
 		display: block;
@@ -79,11 +80,19 @@ const { words } = _words as { words: { tok: string; en: string }[] };
 		text-align: right;
 		margin-right: 0;
 	}
+	details.fix-overlay {
+		background-color: var(--card-background) !important;
+		border: none; 
+		padding: 2px;
+		border-radius: 0;
+	}
 </style>
 
-<span id="vocab" class="subtitle">Explore the vocabulary...</span>
+<details class="fix-overlay">
 
-<section aria-labelledby="vocab" class="words">
+<summary id="vocab" class="subtitle">Explore the vocabulary...</summary>
+
+<div class="words">
 	{
 		words.map(({ tok, en }) => (
 			<word-button data-en={en}>
@@ -96,8 +105,8 @@ const { words } = _words as { words: { tok: string; en: string }[] };
 			<button lang="tok">kijetesantakalu</button>
 		</word-button>
 	</span>
-</section>
-
+	</div>
+</details>
 <script>
 	class WordButton extends HTMLElement {
 		connectedCallback() {}
