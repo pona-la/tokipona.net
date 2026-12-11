@@ -1,0 +1,176 @@
+---
+import DarkModeToggle from "@/components/DarkModeToggle.astro";
+
+const locale = "en";
+const links = [
+	{ name: "Home", href: `/${locale}/` },
+	{ name: "FAQ", href: `/${locale}/faq/` },
+	{ name: "Resources", href: `/${locale}/resources/` },
+	{ name: "Perspectives", href: `/${locale}/perspectives/` },
+	{ name: "About", href: `/${locale}/about/` },
+];
+---
+
+<style>
+	nav {
+		width: min(80%, var(--max-content-width));
+		margin: 0 auto 0.5rem auto;
+		background: var(--background);
+		border: 3px solid var(--border);
+		border-radius: var(--rounding-large);
+		display: flex;
+		padding: 0.75rem;
+		align-items: center;
+	}
+
+	.logo {
+		width: 2rem;
+		height: 2rem;
+		margin-right: 0.75rem;
+	}
+
+	.name {
+		font-size: 1.25rem;
+		font-weight: bold;
+		color: var(--foreground);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	[role="separator"] {
+		width: 3px;
+		height: 1.5rem;
+		background: var(--border);
+		margin-inline: 0.75rem;
+	}
+
+	.links {
+		display: flex;
+		overflow-x: auto;
+		overflow-y: hidden;
+		margin-right: 0.25rem;
+	}
+
+	.link {
+		margin-right: 0.25rem;
+		color: var(--foreground);
+		text-decoration: none;
+		padding: 0.25rem 0.75rem;
+		border-radius: var(--rounding-small);
+		transition: background 150ms, color 150ms;
+	}
+
+	.link:hover,
+	.link.active {
+		background: var(--card-background);
+		color: var(--primary);
+	}
+
+	.link.active {
+		font-weight: bold;
+	}
+
+	.language {
+		margin-left: auto;
+		flex-shrink: 0;
+		margin-right: 0.75rem;
+	}
+
+	select {
+		max-width: 7rem;
+		padding: 0.35rem;
+		border: 1px solid var(--border);
+		border-radius: var(--rounding-small);
+		background: var(--background);
+		color: var(--foreground);
+	}
+
+	@media only screen and (max-width: 750px) {
+		nav {
+			width: 100%;
+			border-width: 0 0 3px 0;
+			padding: 1rem;
+			border-radius: 0;
+			margin: 0;
+		}
+		.name,
+		[role="separator"] {
+			display: none;
+		}
+	}
+</style>
+
+<nav>
+	<a href={`/${locale}/`} aria-label="tokipona.net home">
+		<img src="/logo.png" alt="" class="logo" />
+	</a>
+	<a href={`/${locale}/`} class="name">tokipona.net</a>
+	<div role="separator"></div>
+	<div class="links">
+		{links.map((link) => (
+			<a
+				href={link.href}
+				class:list={["link", Astro.url.pathname === link.href && "active"]}
+				data-localized-path={link.href.slice(`/${locale}`.length)}
+			>
+				{link.name}
+			</a>
+		))}
+	</div>
+	<div class="language">
+		<label for="language-selector" class="sr-only">Language</label>
+		<select id="language-selector">
+			<option value="en" selected={locale === "en"}>English</option>
+			<option value="ru" selected={locale === "ru"}>Русский</option>
+			<!-- <option value="" selected={locale === ""}>TOKISIN</option> -->
+		</select>
+	</div>
+	<div class="toggle"><DarkModeToggle /></div>
+</nav>
+
+<script is:inline>
+	(() => {
+		const selector = document.getElementById("language-selector");
+		if (!selector) return;
+
+		const supported = ["en", "ru", /* TOKISIN */];
+		const segments = location.pathname.split("/");
+		const urlLocale = segments[1];
+		let saved = null;
+		try {
+			saved = localStorage.getItem("site-language");
+		} catch {}
+
+		const current = supported.includes(urlLocale)
+			? urlLocale
+			: supported.includes(saved) ? saved : "en";
+		selector.value = current;
+
+		const updateLocalizedLinks = (language) => {
+			if (supported.includes(urlLocale)) return;
+			document.querySelectorAll("[data-localized-path]").forEach((link) => {
+				link.href = `/${language}${link.dataset.localizedPath}`;
+			});
+		};
+		updateLocalizedLinks(current);
+
+		if (supported.includes(urlLocale)) {
+			try { localStorage.setItem("site-language", urlLocale); } catch {}
+		}
+
+		selector.addEventListener("change", () => {
+			const next = selector.value;
+			if (!supported.includes(next)) return;
+			try { localStorage.setItem("site-language", next); } catch {}
+			updateLocalizedLinks(next);
+
+			if (supported.includes(segments[1])) {
+				segments[1] = next;
+				location.assign(segments.join("/") || `/${next}/`);
+			} else if (location.pathname === "/") {
+				location.assign(`/${next}/`);
+			}
+			// Root-only pages such as /o-pali/ and /wile-pona/ stay at their URL.
+		});
+	})();
+</script>

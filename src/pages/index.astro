@@ -1,17 +1,37 @@
----
-import HomepageLeft from "@/components/HomepageLeft.astro";
-import HomepageRight from "@/components/HomepageRight.astro";
-import Layout from "@/layouts/Layout.astro";
----
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex,follow" />
+		<title>tokipona.net</title>
+		<script>
+			(() => {
+				const supported = ["en", "ru", /* TOKISIN */];
+				let saved = null;
+				try {
+					saved = localStorage.getItem("site-language");
+				} catch {}
 
-<Layout
-	title={"Toki Pona (Homepage)"}
-	description={"Toki Pona: the language with only 120 words."}
->
-	<section style="grid-area: left;">
-		<HomepageLeft />
-	</section>
-	<section style="grid-area: right;">
-		<HomepageRight />
-	</section>
-</Layout>
+				let language = supported.includes(saved) ? saved : null;
+				if (!language) {
+					for (const preference of navigator.languages || []) {
+						const base = preference.split("-")[0].toLowerCase();
+						if (supported.includes(base)) {
+							language = base;
+							break;
+						}
+					}
+				}
+				language ??= "en";
+				try {
+					localStorage.setItem("site-language", language);
+				} catch {}
+				location.replace(`/${language}/`);
+			})();
+		</script>
+	</head>
+	<body>
+		<p>sina o tawa <a href="/en/">lipu ni</a>...</p>
+	</body>
+</html>

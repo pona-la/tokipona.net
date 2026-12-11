@@ -2,7 +2,15 @@
 import "@/styles/common.css";
 
 import BaseHead from "@/components/BaseHead.astro";
-import Navbar from "@/components/Navbar.astro";
+
+import NavbarEn from "@/components/en/Navbar.astro";
+import NavbarRu from "@/components/ru/Navbar.astro";
+// TOKISIN
+
+import FooterEn from "@/components/en/Footer.astro";
+import FooterRu from "@/components/ru/Footer.astro";
+// TOKISIN
+
 import DevWarning from "@/components/DevWarning.astro";
 
 interface Props {
@@ -12,6 +20,8 @@ interface Props {
 }
 const { title, description } = Astro.props;
 
+const locale = Astro.currentLocale;
+
 import { markDraft } from "@/utils/draft.ts";
 if (Astro.props.draft) {
 	markDraft(Astro.response);
@@ -20,7 +30,7 @@ if (Astro.props.draft) {
 import { RENDER_DRAFTS } from "@/utils/draft.ts";
 ---
 
-<html lang="en">
+<html lang={locale}>
 	<head>
 		<BaseHead title={title} description={description} />
 	</head>
@@ -28,17 +38,18 @@ import { RENDER_DRAFTS } from "@/utils/draft.ts";
 		{RENDER_DRAFTS ? <DevWarning /> : undefined}
 
 		<a href="#main" class="skip-link">Skip to content</a>
-		<Navbar />
+		{
+			locale === "en" ? <NavbarEn /> :
+			locale === "ru" ? <NavbarRu /> :
+			"TOKISIN"
+		}
 		<main id="main">
 			<slot />
 		</main>
-		<footer>
-			Made for the Toki Pona community by many helping hands.<br />
-			Have a question? Want to contribute? Contact us at
-			<a href="mailto:kulupu@tokipona.net">kulupu@tokipona.net</a>.<br />
-			Or jump into the code on <a href="https://github.com/pona-la/tokipona.net"
-				>GitHub</a
-			>.
-		</footer>
+		{
+			locale === "en" ? <FooterEn /> :
+			locale === "ru" ? <FooterRu /> :
+			"TOKISIN"
+		}
 	</body>
 </html>

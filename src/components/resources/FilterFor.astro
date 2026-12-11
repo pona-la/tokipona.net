@@ -1,7 +1,14 @@
 ---
 const { name, category, withImg, hideCat } = Astro.props;
 
-import resources from "@/data/resources.yaml";
+import resourcesEn from "@/data/en/resources.yaml";
+import resourcesRu from "@/data/ru/resources.yaml";
+// TOKISIN
+
+const resources = Astro.currentLocale === "en" ? resourcesEn :
+	Astro.currentLocale === "ru" ? resourcesRu :
+	"TOKISIN";
+
 import InfoSitelenToki from "@/components/resources/Info_SitelenToki.astro";
 
 export type Resource = {
