@@ -5,7 +5,8 @@ import resourcesEn from "@/data/en/resources.yaml";
 import resourcesRu from "@/data/ru/resources.yaml";
 // TOKISIN
 
-const resources = Astro.currentLocale === "en" ? resourcesEn :
+const resources =
+	Astro.currentLocale === "en" ? resourcesEn :
 	Astro.currentLocale === "ru" ? resourcesRu :
 	"TOKISIN";
 

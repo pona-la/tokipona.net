@@ -16,7 +16,13 @@
 
 import categoriesEn from "@/data/en/tools.yaml";
 import categoriesRu from "@/data/ru/tools.yaml";
-const categories = Astro.currentLocale === "ru" ? categoriesRu : categoriesEn;
+// TOKISIN
+
+const categories =
+	Astro.currentLocale === "en" ? categoriesEn :
+	Astro.currentLocale === "ru" ? categoriesRu :
+	"TOKISIN";
+
 import ToolsSection from "./ToolsSection.astro";
 
 interface ToolItem {
