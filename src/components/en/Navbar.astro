@@ -1,5 +1,6 @@
 ---
 import DarkModeToggle from "@/components/DarkModeToggle.astro";
+import IloPiAnteToki from "@/components/IloPiAnteToki.astro";
 
 const locale = "en";
 const links = [
@@ -117,59 +118,6 @@ const links = [
 			</a>
 		))}
 	</div>
-	<div class="language">
-		<label for="language-selector" class="sr-only">Language</label>
-		<select id="language-selector">
-			<option value="en" selected={locale === "en"}>English</option>
-			<option value="ru" selected={locale === "ru"}>Русский</option>
-			<!-- <option value="" selected={locale === ""}>TOKISIN</option> -->
-		</select>
-	</div>
+	<IloPiAnteToki toki="en" />
 	<div class="toggle"><DarkModeToggle /></div>
 </nav>
-
-<script is:inline>
-	(() => {
-		const selector = document.getElementById("language-selector");
-		if (!selector) return;
-
-		const supported = ["en", "ru", /* TOKISIN */];
-		const segments = location.pathname.split("/");
-		const urlLocale = segments[1];
-		let saved = null;
-		try {
-			saved = localStorage.getItem("site-language");
-		} catch {}
-
-		const current = supported.includes(urlLocale)
-			? urlLocale
-			: supported.includes(saved) ? saved : "en";
-		selector.value = current;
-
-		const updateLocalizedLinks = (language) => {
-			if (supported.includes(urlLocale)) return;
-			document.querySelectorAll("[data-localized-path]").forEach((link) => {
-				link.href = `/${language}${link.dataset.localizedPath}`;
-			});
-		};
-		updateLocalizedLinks(current);
-
-		if (supported.includes(urlLocale)) {
-			try { localStorage.setItem("site-language", urlLocale); } catch {}
-		}
-
-		selector.addEventListener("change", () => {
-			const next = selector.value;
-			if (!supported.includes(next)) return;
-			try { localStorage.setItem("site-language", next); } catch {}
-			updateLocalizedLinks(next);
-
-			if (supported.includes(segments[1])) {
-				segments[1] = next;
-				location.assign(segments.join("/") || `/${next}/`);
-			} else if (location.pathname === "/") {
-				location.assign(`/${next}/`);
-			}
-		});
-	})();
-</script>

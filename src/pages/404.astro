@@ -32,7 +32,7 @@ import Layout from "@/layouts/Layout.astro";
 
 		let language = null;
 		try {
-			const saved = localStorage.getItem("site-language");
+			const saved = localStorage.getItem("toki-lipu");
 			if (supported.includes(saved)) language = saved;
 		} catch {}
 
@@ -46,7 +46,7 @@ import Layout from "@/layouts/Layout.astro";
 			}
 		}
 		language ??= "en";
-		try { localStorage.setItem("site-language", language); } catch {}
+		try { localStorage.setItem("toki-lipu", language); } catch {}
 		location.replace(`/${language}${location.pathname}${location.search}${location.hash}`);
 	})();
 </script>
