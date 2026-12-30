@@ -37,6 +37,12 @@ export default defineConfig({
 	// ona la ni li kama ala la, sona jan li pakala. lawa ni li tawa ni: ilo Aso
 	// pi pali ilo o sama ilo pana lon cloudflare.
 	trailingSlash: "always",
+	output: "static",
+	i18n: {
+		locales: ["en", "ru", /* TOKISIN */],
+		defaultLocale: "en",
+		routing: "manual",
+	},
 
 	redirects: {
 		"/tp/Default.aspx": "/",

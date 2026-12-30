@@ -2,7 +2,14 @@
 import { render } from "astro:content";
 import { getCollection } from "astro:content";
 
-const testimonials = await getCollection("testimonials");
+interface Props {
+	collection:
+	| "testimonialsEn"
+	| "testimonialsRu"
+	/* TOKISIN */;
+}
+const { collection } = Astro.props;
+const testimonials = await getCollection(collection);
 const selectedTestimonials = testimonials.sort((a, b) =>
 	a.data.author.localeCompare(b.data.author),
 );

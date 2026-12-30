@@ -1,0 +1,119 @@
+---
+import Banner from "@/assets/banner.svg";
+import Cols from "@/components/Cols.astro";
+import MaSeka from "@/components/MaSeka.astro";
+// import Video from "@/components/Video.astro";
+---
+
+<style>
+	.banner {
+		display: flex;
+		justify-content: center;
+	}
+	.banner :global(svg) {
+		--banner-blue: oklch(0.5 0.19 250);
+		--banner-red: oklch(0.7 0.1682 22);
+		--banner-yellow: oklch(0.87 0.1633 90);
+	}
+	blockquote {
+		position: relative;
+		width: fit-content;
+		font-size: 1.125rem;
+		margin: 0;
+		padding: 0.5rem 1.5rem;
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 6px;
+			height: 100%;
+			background-color: var(--border);
+			border-radius: var(--rounding-small);
+		}
+	}
+	@media only screen and (max-width: 750px) {
+		blockquote {
+			padding: none;
+			text-align: center;
+			&::before {
+				display: none;
+			}
+		}
+	}
+</style>
+
+<h1>Toki Pona: the language with only 120 words.</h1>
+
+<div class="banner"><Banner /></div>
+
+<h2>Learn via videos!</h2>
+
+<Cols>
+	<blockquote>
+		What is Toki Pona?<br /><b>A quick overview:</b>
+	</blockquote>
+	<MaSeka
+		maSekaId="rekqFP6E1gHc2GReP32vRr"
+		youtubeId="U3GQePblz4M"
+		name="What is Toki Pona?"
+	/>
+</Cols>
+
+<details>
+	<summary>Q - What is Toki Pona?</summary>
+	<p>
+		A - Toki Pona is a constructed language. That means that someone decided
+		what words and grammar to put in it, unlike natural languages, such as
+		English or Urdu. Toki Pona has one main gimmick: it only has 120 words.
+		Beyond that, Toki Pona is not very different from any other language in
+		capability.
+	</p>
+	<p>
+		The number of speakers of Toki Pona is in the thousands. Toki Pona speakers
+		are proud to be part of a community that emphasizes art and expression of
+		identity. Toki Pona is a living language, and it's evolving through daily
+		usage.
+	</p>
+</details>
+
+<Cols>
+	<blockquote style="grid-area: 1/2">
+		<b>How can one communicate</b><br />when limited to such a small set of
+		words?<br />Find out now!
+	</blockquote>
+	<MaSeka
+		maSekaId="1mARGx3NrQUfRhyZJKMn8v"
+		youtubeId="7rVWvwWLUBg"
+		name="Context and Toki Pona // English Version"
+	/>
+</Cols>
+
+<details>
+	<summary>Q - How does Toki Pona work with only 120 words?</summary>
+	<p>
+		A - Toki Pona is highly context-dependent. This means that Toki Pona employs
+		many of the same methods of communication that other languages do, it just
+		doesn't allow for disambiguation via the usage of a more specific word. All
+		other methods still work.
+	</p>
+	<p>
+		Speakers must pay more attention to surrounding events, prior knowledge, and
+		presupposition (which is information implied by a sentence), in places where
+		speakers of other languages would use or request a more specific word.
+		Speakers may also clarify using an additional sentence.
+	</p>
+</details>
+
+<Cols>
+	<blockquote>
+		<b>Start learning now!</b><br />This video contains<br />ALL the grammatical
+		rules.
+	</blockquote>
+	<MaSeka
+		maSekaId="qWs9SArgT9S6sdY2JAegJ7"
+		youtubeId="5phj5Ae80h8"
+		name="Toki Pona in 18 Minutes"
+	/>
+</Cols>

@@ -10,7 +10,7 @@ import Layout from "@/layouts/Layout.astro";
 
 <Layout
 	title={"Toki Pona (Homepage): 404"}
-	description={"Toki Pona: the language with only 120 words."}
+	description={"Toki Pona: the language with only 130 words."}
 >
 	<section>
 		<h1>404</h1>
@@ -20,3 +20,34 @@ import Layout from "@/layouts/Layout.astro";
 		</p>
 	</section>
 </Layout>
+
+<script is:inline>
+	(() => {
+		const segments = location.pathname.split("/");
+		const supported = ["en", "ru", /* TOKISIN */];
+
+		// A missing URL that already has a locale prefix is a genuine localized 404.
+		if (supported.includes(segments[1])) return;
+		if (location.pathname === "/404.html") return;
+
+		let language = null;
+		try {
+			const saved = localStorage.getItem("toki-lipu");
+			if (supported.includes(saved)) language = saved;
+		} catch {}
+
+		if (!language) {
+			for (const preference of navigator.languages || []) {
+				const base = preference.split("-")[0].toLowerCase();
+				if (supported.includes(base)) {
+					language = base;
+					break;
+				}
+			}
+		}
+		language ??= "en";
+		try { localStorage.setItem("toki-lipu", language); } catch {}
+		location.replace(`/${language}${location.pathname}${location.search}${location.hash}`);
+	})();
+</script>
+

@@ -1,0 +1,62 @@
+---
+interface Props {
+	toki: string;
+}
+
+const { toki, nimiToki } = Astro.props;
+---
+
+<div class="language">
+	<label for="language-selector" class="sr-only">{nimiToki}</label>
+	<select id="language-selector">
+		<option value="en" selected={toki === "en"}>English</option>
+		<option value="ru" selected={toki === "ru"}>Русский</option>
+		<!-- <option value="" selected={locale === ""}>TOKISIN</option> -->
+	</select>
+</div>
+
+<script define:vars={{ toki }}>
+	(() => {
+		const selector = document.getElementById("language-selector");
+		if (!selector) return;
+
+		const supported = ["en", "ru", /* TOKISIN */];
+		const segments = location.pathname.split("/");
+		const urlLocale = segments[1];
+		let saved = null;
+		try {
+			saved = localStorage.getItem("toki-lipu");
+		} catch {}
+
+		const current = supported.includes(urlLocale)
+			? urlLocale
+			: supported.includes(saved) ? saved : toki;
+		selector.value = current;
+
+		const updateLocalizedLinks = (language) => {
+			if (supported.includes(urlLocale)) return;
+			document.querySelectorAll("[data-localized-path]").forEach((link) => {
+				link.href = `/${language}${link.dataset.localizedPath}`;
+			});
+		};
+		updateLocalizedLinks(current);
+
+		if (supported.includes(urlLocale)) {
+			try { localStorage.setItem("toki-lipu", urlLocale); } catch {}
+		}
+
+		selector.addEventListener("change", () => {
+			const next = selector.value;
+			if (!supported.includes(next)) return;
+			try { localStorage.setItem("toki-lipu", next); } catch {}
+			updateLocalizedLinks(next);
+
+			if (supported.includes(segments[1])) {
+				segments[1] = next;
+				location.assign(segments.join("/") || `/${next}/`);
+			} else if (location.pathname === "/") {
+				location.assign(`/${next}/`);
+			}
+		});
+	})();
+</script>
