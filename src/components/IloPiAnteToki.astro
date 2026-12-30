@@ -3,11 +3,11 @@ interface Props {
 	toki: string;
 }
 
-const { toki } = Astro.props;
+const { toki, nimiToki } = Astro.props;
 ---
 
 <div class="language">
-	<label for="language-selector" class="sr-only">Language</label>
+	<label for="language-selector" class="sr-only">{nimiToki}</label>
 	<select id="language-selector">
 		<option value="en" selected={toki === "en"}>English</option>
 		<option value="ru" selected={toki === "ru"}>Русский</option>
