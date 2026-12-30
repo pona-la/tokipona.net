@@ -24,6 +24,12 @@ const links = [
 		align-items: center;
 	}
 
+	.toggle {
+		margin-left: auto;
+		flex-shrink: 0;
+		display: flex;
+	}
+
 	.logo {
 		width: 2rem;
 		height: 2rem;
@@ -118,6 +124,8 @@ const links = [
 			</a>
 		))}
 	</div>
-	<IloPiAnteToki toki="en" />
-	<div class="toggle"><DarkModeToggle /></div>
+	<div class="toggle">
+		<IloPiAnteToki toki="en" />
+		<DarkModeToggle />
+	</div>
 </nav>
